@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "webstack-fingerprint"
+dynamic = ["version"]
+description = "Fingerprint a website's technology stack and flag known-vulnerable versions via the NVD."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "DaLvEn-Al-Qahtani" }]
+keywords = ["security", "fingerprint", "technology-detection", "cve", "nvd", "recon", "appsec"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Security",
+    "Environment :: Console",
+]
+
+[project.optional-dependencies]
+truststore = ["truststore>=0.9"]
+
+[project.urls]
+Homepage = "https://github.com/DaLvEn-Al-Qahtani/webstack"
+
+[project.scripts]
+webstack = "webstack.cli:main"
+
+[tool.setuptools]
+packages = ["webstack"]
+
+[tool.setuptools.dynamic]
+version = { attr = "webstack.__version__" }
